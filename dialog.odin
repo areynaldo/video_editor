@@ -28,7 +28,7 @@ file_dialog :: proc(save: bool, title, filter: string, default_name := "", multi
 	}
 	ofn := win.OPENFILENAMEW {
 		lStructSize = size_of(win.OPENFILENAMEW),
-		lpstrFile   = win.wstring(&buf[0]),
+		lpstrFile   = &buf[0],
 		nMaxFile    = u32(len(buf)),
 		lpstrTitle  = win.utf8_to_wstring(title, context.temp_allocator),
 		lpstrFilter = win.wstring(&wfilter[0]),
